@@ -1,871 +1,3102 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>its_zenk cày thuê - Website Chính Thức</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* --- Giao diện tổng thể & Nền độc quyền của its_zenk --- */
-        body {
-            background-color: #0b111e;
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Website thuyết trình Búp Sen Xanh - Sơn Tùng">
+<title>BÚP SEN XANH | Hành trình từ cội nguồn đến khát vọng</title>
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -3;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 40px 40px;
-            background-position: center top;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.12), transparent 60%);
-            pointer-events: none;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        /* --- Thanh Quét La-ze --- */
-        .scan-line-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            pointer-events: none;
-        }
-        .scan-line-bg::before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 80px;
-            background: linear-gradient(to bottom, transparent, rgba(0, 240, 255, 0.12) 50%, transparent);
-            border-bottom: 2px solid rgba(0, 240, 255, 0.25);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
-            top: -100px;
-            animation: laserScan 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-        @keyframes laserScan {
-            0% { top: -100px; opacity: 0; }
-            5% { opacity: 1; }
-            95% { opacity: 1; }
-            100% { top: 100vh; opacity: 0; }
-        }
+html{
+    scroll-behavior:smooth;
+}
 
-        /* --- Hiệu ứng bụi Particles --- */
-        .particles-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; pointer-events: none; overflow: hidden;
-        }
-        .particle {
-            position: absolute; background: #fff; border-radius: 50%; opacity: 0;
-            animation: floatUp infinite linear;
-        }
-        .particle:nth-child(1) { width: 3px; height: 3px; left: 10%; bottom: -10px; animation-duration: 18s; animation-delay: 1s; background: #3b82f6; }
-        .particle:nth-child(2) { width: 2px; height: 2px; left: 25%; bottom: -10px; animation-duration: 24s; animation-delay: 5s; background: #eab308; }
-        .particle:nth-child(3) { width: 4px; height: 4px; left: 45%; bottom: -10px; animation-duration: 15s; animation-delay: 0s; background: #fff; }
-        .particle:nth-child(4) { width: 2px; height: 2px; left: 65%; bottom: -10px; animation-duration: 22s; animation-delay: 3s; background: #a855f7; }
-        .particle:nth-child(5) { width: 3px; height: 3px; left: 85%; bottom: -10px; animation-duration: 19s; animation-delay: 7s; background: #06b6d4; }
-        .particle:nth-child(6) { width: 2px; height: 2px; left: 90%; bottom: -10px; animation-duration: 26s; animation-delay: 2s; background: #fff; }
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.5); opacity: 0; }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
-        }
+body{
+    font-family:"Be Vietnam Pro",Arial,sans-serif;
+    background:#fffaf0;
+    color:#29453d;
+    line-height:1.75;
+    overflow-x:hidden;
+}
 
-        /* --- Màn hình Chào (Overlay) --- */
-        #welcome-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #0b0f19; z-index: 9999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-        .start-web-btn {
-            padding: 15px 40px; font-size: 18px; font-weight: bold; text-transform: uppercase;
-            letter-spacing: 2px; color: #ffffff; background: #111827; border: none;
-            border-radius: 12px; cursor: pointer; position: relative;
-            box-shadow: 0 0 20px rgba(127, 0, 255, 0.4); transition: all 0.3s ease;
-        }
-        .start-web-btn::before {
-            content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
-            background: linear-gradient(45deg, #ff007f, #7f00ff, #00f0ff, #ff007f);
-            background-size: 400%; border-radius: 15px; z-index: -1; animation: buttonGlow 6s linear infinite;
-        }
-        @keyframes buttonGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .start-web-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 240, 255, 0.6); }
+img{
+    display:block;
+    width:100%;
+}
 
-        /* --- Thanh Điều Hướng (Tabs Menu) --- */
-        .navigation-tabs {
-            display: flex;
-            gap: 15px;
-            margin: 20px auto;
-            width: 95%;
-            max-width: 1120px;
-            justify-content: center;
-            z-index: 10;
-        }
-        .tab-btn {
-            background: rgba(17, 24, 39, 0.8);
-            border: 1px solid #1e293b;
-            color: #94a3b8;
-            padding: 12px 30px;
-            font-size: 15px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .tab-btn:hover {
-            border-color: #3b82f6;
-            color: #fff;
-            background: rgba(30, 41, 59, 0.5);
-        }
-        .tab-btn.active {
-            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
-            border-color: #3b82f6;
-            color: white;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
-        }
+button,a{
+    font-family:inherit;
+}
 
-        /* --- Nội dung các trang --- */
-        .web-page {
-            display: none;
-            width: 95%;
-            max-width: 1120px;
-            animation: fadeIn 0.4s ease-in-out forwards;
-        }
-        .web-page.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+a{
+    text-decoration:none;
+}
 
-        /* --- Header thông tin chung --- */
-        .header-container { text-align: center; padding: 30px 20px 15px; width: 100%; box-sizing: border-box; }
-        .avatar-wrapper {
-            position: relative; width: 120px; height: 120px; margin: 0 auto 20px;
-            border-radius: 50%; overflow: hidden; border: 2px solid rgba(0, 240, 255, 0.3);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); background-color: #111827;
-        }
-        .avatar-wrapper::after {
-            content: ""; position: absolute; top: -50%; left: -150%; width: 50%; height: 200%;
-            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.4) 50%, transparent);
-            transform: rotate(25deg); animation: avatarSheen 4s ease-in-out infinite;
-        }
-        @keyframes avatarSheen { 0% { left: -150%; } 30%, 100% { left: 150%; } }
-        .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-        .badge {
-            background-color: rgba(30, 41, 59, 0.7); border: 1px solid #3b82f6; color: #3b82f6;
-            padding: 5px 16px; border-radius: 6px; font-size: 11px; font-weight: bold;
-            letter-spacing: 2px; display: inline-block; margin-bottom: 15px; backdrop-filter: blur(4px);
-        }
-        h1 { font-size: 36px; margin: 5px 0; text-transform: uppercase; font-weight: 800; color: #ffffff; }
-        .sub-features { color: #94a3b8; font-size: 13px; margin: 8px 0 15px 0; }
-        .username-tag { background-color: rgba(17, 24, 39, 0.8); border: 1px solid #334155; padding: 6px 20px; border-radius: 20px; display: inline-block; font-size: 13px; }
-        .username-tag span { color: #10b981; margin-right: 6px; }
+:root{
+    --green:#397b68;
+    --green-dark:#153f34;
+    --green-deep:#09261f;
+    --green-light:#e7f3ed;
+    --pink:#d88d9e;
+    --pink-light:#f8e5e9;
+    --gold:#d2a34e;
+    --cream:#fffaf0;
+    --white:#fff;
+    --text:#29453d;
+    --muted:#6b8179;
+    --shadow:0 25px 70px rgba(20,65,52,.15);
+    --shadow-small:0 12px 35px rgba(20,65,52,.12);
+}
 
-        /* --- Discord Promo Banner --- */
-        .discord-promo {
-            background: linear-gradient(135deg, rgba(76, 29, 149, 0.4), rgba(30, 27, 75, 0.4));
-            border: 1px dashed #8b5cf6; border-radius: 12px; padding: 15px; margin: 10px auto 25px;
-            text-align: center; backdrop-filter: blur(4px); width: 100%; box-sizing: border-box;
-        }
-        .discord-btn {
-            display: inline-block; background-color: #5865F2; color: white; text-decoration: none;
-            padding: 8px 20px; border-radius: 6px; font-weight: bold; transition: all 0.3s ease; margin-top: 5px;
-        }
-        .discord-btn:hover { background-color: #4752c4; transform: translateY(-2px); }
+/* LOADER */
+.page-loader{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#09261f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:opacity .8s,visibility .8s;
+}
 
-        /* --- CSS Trang 1: Accordion Danh sách dịch vụ --- */
-        .accordion-item {
-            background-color: rgba(17, 24, 39, 0.75); border-radius: 12px; margin-bottom: 15px;
-            overflow: hidden; border: 1px solid #1e293b; border-left: 4px solid #3b82f6;
-            width: 100%; min-width: 100%; backdrop-filter: blur(6px); transition: all 0.3s ease;
-        }
-        .accordion-item.level { border-left-color: #3b82f6; }
-        .accordion-item.leviathan { border-left-color: #eab308; }
-        .accordion-item.ring { border-left-color: #a855f7; }
-        .accordion-item.spirit { border-left-color: #06b6d4; }
-        .accordion-item.dragon { border-left-color: #ec4899; }
-        .accordion-item.sword { border-left-color: #f97316; }
-        .accordion-item.race { border-left-color: #10b981; }
-        .accordion-header {
-            width: 100%; background: none; border: none; padding: 18px 20px; color: white;
-            text-align: left; font-size: 17px; font-weight: 600; display: flex;
-            justify-content: space-between; align-items: center; cursor: pointer;
-        }
-        .accordion-header:hover { background-color: rgba(31, 41, 55, 0.4); }
-        .header-title { display: flex; align-items: center; gap: 12px; }
-        .icon-arrow { 
-            font-size: 12px; transition: transform 0.3s ease; color: #6b7280; 
-            background: rgba(255,255,255,0.05); width: 26px; height: 26px;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-        }
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1); background-color: rgba(10, 15, 26, 0.5); }
-        .price-grid { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-        .price-card { background-color: rgba(30, 41, 59, 0.45); padding: 18px 15px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.03); text-align: left; }
-        .price-card .tier { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
-        .price-card .cost { font-size: 19px; font-weight: bold; color: #f59e0b; }
-        .price-card .note { font-size: 11px; color: #64748b; margin-top: 5px; }
-        .accordion-item.active .icon-arrow { transform: rotate(180deg); color: #fff; background: #3b82f6; }
-        .services-list { width: 100%; }
+.page-loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
 
-        /* --- CSS Trang 2: Form điền thông tin đặt hàng --- */
-        .notice-box {
-            border: 1px solid #fecaca; background-color: #fffdec; border-radius: 8px;
-            padding: 15px 20px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #1a1a1a;
-        }
-        .notice-title { color: #dc2626; font-weight: bold; margin-bottom: 8px; }
-        .step-section {
-            background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b;
-            border-radius: 12px; padding: 20px; margin-bottom: 20px; backdrop-filter: blur(6px); box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        .step-header { font-size: 16px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; color: #fff; }
-        .step-number { background: #3b82f6; color: white; border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; margin-right: 10px; font-weight: bold; }
-        .form-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
-        .form-group { flex: 1; min-width: 200px; }
-        .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #cbd5e1; }
-        .input-wrapper { position: relative; }
-        .input-wrapper i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
-        .input-wrapper input, .input-wrapper select, .input-wrapper textarea {
-            width: 100%; padding: 11px 12px 11px 38px; border: 1px solid #334155; border-radius: 8px;
-            box-sizing: border-box; font-size: 14px; background-color: rgba(10, 15, 26, 0.6); color: #fff; font-family: inherit;
-        }
-        .input-wrapper input:focus, .input-wrapper select:focus, .input-wrapper textarea:focus { outline: none; border-color: #3b82f6; background-color: rgba(15, 23, 42, 0.8); }
-        .card-info-text { color: #38bdf8; font-size: 13px; margin-top: 10px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-        .card-warning { color: #f87171; font-size: 13px; margin-top: 6px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-        
-        /* Bot Check Status */
-        .bot-status { margin-top: 12px; font-size: 13px; font-weight: bold; padding: 12px 15px; border-radius: 8px; display: none; }
-        .status-checking { background-color: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid #d97706; }
-        .status-success { background-color: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid #059669; }
-        .status-error { background-color: rgba(248, 113, 113, 0.15); color: #f87171; border: 1px solid #dc2626; }
+.loader-content{
+    text-align:center;
+    color:white;
+}
 
-        /* Nút Tiến hành đặt đơn */
-        .btn-container { text-align: center; margin-top: 20px; margin-bottom: 30px; }
-        .btn-submit {
-            background: linear-gradient(90deg, #818cf8, #6366f1); color: white; border: none;
-            padding: 14px 50px; font-size: 16px; font-weight: bold; border-radius: 8px;
-            cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-        }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); }
-        .btn-hint { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
+.loader-lotus{
+    font-size:60px;
+    animation:loaderFloat 1.5s infinite ease-in-out;
+}
 
-        /* --- Thiết Kế Độc Quyền Theo Ảnh: Khu Vực Nhận Xét Đánh Giá --- */
-        .rating-container {
-            width: 100%; max-width: 800px; margin: 30px auto 20px auto;
-            background: #0d1424; border: 1px solid #172237; border-radius: 12px;
-            padding: 30px 25px; box-sizing: border-box; text-align: center;
-        }
-        .rating-container h2 {
-            font-size: 20px; margin: 0 0 15px 0; font-weight: bold;
-            color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 8px;
-        }
-        .star-rating { display: flex; flex-direction: row-reverse; justify-content: center; margin-bottom: 20px; }
-        .star-rating input { display: none; }
-        .star-rating label {
-            font-size: 36px; color: #242f47; cursor: pointer; padding: 0 6px;
-            transition: color 0.2s ease, transform 0.1s ease;
-        }
-        .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label {
-            color: #3b82f6; filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
-        }
-        .rating-form input[type="text"], .rating-form textarea {
-            width: 100%; background: #070b14; border: 1px solid #1c2942; border-radius: 8px;
-            padding: 14px 16px; color: #ffffff; font-size: 14px; margin-bottom: 15px;
-            box-sizing: border-box; font-family: inherit; outline: none; transition: border-color 0.25s;
-        }
-        .rating-form input[type="text"]::placeholder, .rating-form textarea::placeholder { color: #4a5974; }
-        .rating-form input[type="text"]:focus, .rating-form textarea:focus { border-color: #3b82f6; }
-        .submit-rating-btn {
-            background-color: #2563eb; color: white; border: none; padding: 12px 30px;
-            border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;
-            transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-        .submit-rating-btn:hover { background-color: #1d4ed8; transform: translateY(-1px); }
-        .review-hint { font-size: 13px; color: #4a5974; margin-top: 25px; }
+.loader-content p{
+    margin-top:15px;
+    letter-spacing:4px;
+    font-size:12px;
+}
 
-        /* --- Sửa Theo Yêu Cầu: Khung QR Số tài khoản --- */
-        .payment-container { width: 100%; margin: 20px auto; text-align: center; box-sizing: border-box; }
-        .payment-box {
-            background: rgba(15, 23, 42, 0.6); border: 1px solid #223047;
-            border-radius: 16px; padding: 25px; backdrop-filter: blur(6px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-        .payment-box h3 { margin: 0 0 18px 0; font-size: 18px; color: #ffffff; letter-spacing: 0.5px; }
-        .qr-code-img {
-            width: 100%; max-width: 240px; border-radius: 12px;
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); border: 2px solid rgba(255, 255, 255, 0.05);
-            display: block; margin: 0 auto;
-        }
+@keyframes loaderFloat{
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-15px) scale(1.08);}
+}
 
-        /* --- Khung Hỗ Trợ Dưới Cùng --- */
-        .support-container { width: 100%; margin: 20px auto 40px auto; text-align: center; }
-        .support-box { background: rgba(15, 23, 42, 0.6); border: 1px solid #223047; border-radius: 12px; padding: 20px; backdrop-filter: blur(6px); }
-        .support-box p { margin: 0 0 12px 0; font-size: 15px; color: #cbd5e1; }
-        .support-btn {
-            display: inline-block; background: linear-gradient(90deg, #10b981, #059669); color: white;
-            text-decoration: none; padding: 10px 25px; border-radius: 8px; font-weight: bold; font-size: 14px; transition: all 0.3s ease;
-        }
-        .support-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-    </style>
+/* HEADER */
+header{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    z-index:5000;
+    padding:17px 5%;
+    background:rgba(255,250,240,.86);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(57,123,104,.1);
+    transition:.4s;
+}
+
+header.scrolled{
+    padding:10px 5%;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+.navbar{
+    max-width:1300px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+    font-weight:800;
+    color:var(--green-dark);
+}
+
+.logo span{
+    color:var(--pink);
+}
+
+.nav-links{
+    display:flex;
+    gap:22px;
+    align-items:center;
+}
+
+.nav-links a{
+    color:var(--text);
+    font-size:12px;
+    font-weight:700;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-7px;
+    width:0;
+    height:2px;
+    background:var(--pink);
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* LOTUS */
+.floating-lotus{
+    position:fixed;
+    z-index:2;
+    pointer-events:none;
+    opacity:.13;
+    font-size:40px;
+}
+
+.lotus-1{
+    top:22%;
+    left:2%;
+    animation:float 7s infinite ease-in-out;
+}
+
+.lotus-2{
+    top:60%;
+    right:2%;
+    animation:float 9s infinite ease-in-out 1s;
+}
+
+.lotus-3{
+    bottom:10%;
+    left:7%;
+    animation:float 8s infinite ease-in-out 2s;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-25px) rotate(7deg);}
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:
+        linear-gradient(
+            rgba(7,35,28,.45),
+            rgba(7,35,28,.78)
+        ),
+        url("https://bbt.1cdn.vn/thumbs/1200x800/2024/06/27/c025837938cb9b95c2da.jpg")
+        center/cover fixed;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    right:-300px;
+    top:-300px;
+    border-radius:50%;
+    background:rgba(255,255,255,.04);
+    animation:heroCircle 12s infinite linear;
+}
+
+@keyframes heroCircle{
+    from{transform:rotate(0);}
+    to{transform:rotate(360deg);}
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+    max-width:1000px;
+    padding:40px;
+    animation:heroIn 1.3s ease;
+}
+
+.hero-kicker{
+    font-size:13px;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+    color:#f4dca7;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(60px,10vw,125px);
+    line-height:.95;
+    margin-bottom:30px;
+    text-shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+.hero h1 span{
+    color:#f0beca;
+}
+
+.hero-subtitle{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+    color:#f4f7f5;
+}
+
+.hero-author{
+    margin-top:18px;
+    color:#f4dca7;
+    font-weight:800;
+}
+
+.hero-button{
+    display:inline-flex;
+    margin-top:35px;
+    padding:14px 28px;
+    border-radius:50px;
+    color:white;
+    border:1px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(12px);
+    transition:.35s;
+}
+
+.hero-button:hover{
+    transform:translateY(-5px);
+    background:white;
+    color:var(--green-dark);
+}
+
+.scroll-down{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:11px;
+    letter-spacing:3px;
+    opacity:.8;
+}
+
+.scroll-down span{
+    display:block;
+    font-size:25px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes heroIn{
+    from{
+        opacity:0;
+        transform:translateY(45px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+}
+
+/* COMMON */
+section{
+    padding:110px 5%;
+    position:relative;
+}
+
+.container{
+    max-width:1250px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    max-width:850px;
+    margin:0 auto 60px;
+}
+
+.eyebrow{
+    color:var(--pink);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.section-title h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(40px,5vw,65px);
+    line-height:1.15;
+    color:var(--green-dark);
+    margin:12px 0 20px;
+}
+
+.section-title p{
+    color:var(--muted);
+    font-size:16px;
+}
+
+.section-number{
+    position:absolute;
+    top:45px;
+    right:5%;
+    font-family:"Playfair Display",serif;
+    font-size:100px;
+    color:rgba(57,123,104,.055);
+    font-weight:800;
+}
+
+/* IMAGE */
+.image-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+    background:#eee;
+}
+
+.image-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .8s ease;
+}
+
+.image-card:hover img{
+    transform:scale(1.08);
+}
+
+.image-caption{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:25px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+    transform:translateY(8px);
+    transition:.4s;
+}
+
+.image-card:hover .image-caption{
+    transform:translateY(0);
+}
+
+.image-caption small{
+    color:#f4dca7;
+    font-weight:700;
+}
+
+.image-caption h3{
+    font-family:"Playfair Display",serif;
+    font-size:23px;
+}
+
+/* TÁC GIẢ */
+.author{
+    background:var(--green-light);
+}
+
+.author-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.author-image{
+    height:600px;
+}
+
+.author-text h2{
+    font-family:"Playfair Display",serif;
+    color:var(--green-dark);
+    font-size:58px;
+    margin:8px 0 20px;
+}
+
+.author-text p{
+    margin-bottom:18px;
+}
+
+.author-facts{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.author-fact{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+}
+
+.author-fact strong{
+    display:block;
+    color:var(--green-dark);
+}
+
+.author-fact span{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.quote{
+    margin-top:30px;
+    padding:22px 25px;
+    border-left:4px solid var(--pink);
+    background:rgba(255,255,255,.65);
+    border-radius:0 15px 15px 0;
+    font-family:"Playfair Display",serif;
+    font-size:21px;
+    color:var(--green-dark);
+}
+
+/* TÁC PHẨM */
+.intro{
+    background:white;
+}
+
+.intro-grid{
+    display:grid;
+    grid-template-columns:minmax(280px,450px) 1fr;
+    gap:75px;
+    align-items:center;
+}
+
+.book-cover{
+    height:600px;
+}
+
+.intro-text h3{
+    font-family:"Playfair Display",serif;
+    color:var(--green-dark);
+    font-size:42px;
+    line-height:1.25;
+    margin-bottom:20px;
+}
+
+.intro-text p{
+    margin-bottom:17px;
+}
+
+.fact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:30px;
+}
+
+.fact{
+    padding:20px;
+    background:var(--green-light);
+    border-radius:17px;
+    text-align:center;
+}
+
+.fact strong{
+    display:block;
+    color:var(--green-dark);
+    font-size:18px;
+}
+
+.fact span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* HOÀN CẢNH / MẠCH TRUYỆN */
+.structure{
+    background:#fffaf0;
+}
+
+.structure-intro{
+    text-align:center;
+    max-width:850px;
+    margin:0 auto 50px;
+}
+
+.three-parts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.part-box{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:var(--shadow-small);
+    transition:.4s;
+}
+
+.part-box:hover{
+    transform:translateY(-10px);
+}
+
+.part-image{
+    height:250px;
+}
+
+.part-image img{
+    height:100%;
+    object-fit:cover;
+}
+
+.part-content{
+    padding:28px;
+}
+
+.part-number{
+    color:var(--pink);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+.part-content h3{
+    font-family:"Playfair Display",serif;
+    font-size:28px;
+    color:var(--green-dark);
+    margin:8px 0 12px;
+}
+
+.part-content p{
+    color:var(--muted);
+}
+
+/* 2 ẢNH BỔ SUNG */
+.route-images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-top:35px;
+}
+
+.route-image{
+    height:390px;
+}
+
+.route-image img{
+    height:100%;
+    object-fit:cover;
+}
+
+/* STAGE */
+.stage-section{
+    background:white;
+}
+
+.stage{
+    display:grid;
+    grid-template-columns:1fr 1.05fr;
+    gap:65px;
+    align-items:center;
+    margin-bottom:110px;
+}
+
+.stage:nth-child(even){
+    direction:rtl;
+}
+
+.stage:nth-child(even)>*{
+    direction:ltr;
+}
+
+.stage:last-child{
+    margin-bottom:0;
+}
+
+.stage-image{
+    height:500px;
+}
+
+.stage-image img{
+    height:100%;
+    object-fit:cover;
+}
+
+.stage-number{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:4px;
+    color:var(--pink);
+}
+
+.stage h3{
+    font-family:"Playfair Display",serif;
+    color:var(--green-dark);
+    font-size:44px;
+    line-height:1.2;
+    margin:10px 0 20px;
+}
+
+.stage p{
+    margin-bottom:16px;
+}
+
+.stage-points{
+    margin-top:25px;
+    display:grid;
+    gap:12px;
+}
+
+.stage-point{
+    padding:15px 18px;
+    background:var(--green-light);
+    border-radius:13px;
+    border-left:4px solid var(--green);
+}
+
+.stage-point strong{
+    color:var(--green-dark);
+}
+
+/* TIMELINE */
+.timeline-section{
+    background:var(--green-dark);
+    color:white;
+}
+
+.timeline-section .section-title h2{
+    color:white;
+}
+
+.timeline-section .section-title p{
+    color:#b9ccc5;
+}
+
+.timeline{
+    position:relative;
+}
+
+.timeline-line{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:3px;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,.18);
+}
+
+.timeline-item{
+    position:relative;
+    width:calc(50% - 50px);
+    margin-bottom:65px;
+    background:white;
+    color:var(--text);
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 55px rgba(0,0,0,.2);
+}
+
+.timeline-item:nth-child(odd){
+    margin-right:auto;
+}
+
+.timeline-item:nth-child(even){
+    margin-left:auto;
+}
+
+.timeline-dot{
+    position:absolute;
+    top:35px;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:var(--pink);
+    border:6px solid var(--green-dark);
+    z-index:4;
+}
+
+.timeline-item:nth-child(odd) .timeline-dot{
+    right:-62px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot{
+    left:-62px;
+}
+
+.timeline-photo{
+    height:270px;
+}
+
+.timeline-photo img{
+    height:100%;
+    object-fit:cover;
+}
+
+.timeline-info{
+    padding:28px;
+}
+
+.timeline-info small{
+    color:var(--pink);
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.timeline-info h3{
+    font-family:"Playfair Display",serif;
+    color:var(--green-dark);
+    font-size:30px;
+    margin:5px 0 12px;
+}
+
+/* NỘI DUNG */
+.content{
+    background:var(--cream);
+}
+
+.content-layout{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+}
+
+.content-photo{
+    height:620px;
+}
+
+.content-photo img{
+    height:100%;
+    object-fit:cover;
+}
+
+.content-text h3{
+    font-family:"Playfair Display",serif;
+    color:var(--green-dark);
+    font-size:42px;
+    line-height:1.25;
+    margin:10px 0 20px;
+}
+
+.content-text p{
+    margin-bottom:18px;
+}
+
+.content-list{
+    display:grid;
+    gap:12px;
+    margin-top:25px;
+}
+
+.content-list div{
+    background:white;
+    border-radius:15px;
+    padding:15px 18px;
+    box-shadow:0 7px 25px rgba(0,0,0,.05);
+}
+
+.content-list strong{
+    color:var(--green-dark);
+}
+
+/* GIÁ TRỊ / BÀI HỌC */
+.themes{
+    background:white;
+}
+
+.theme-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.theme-card{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    min-height:230px;
+    background:var(--green-light);
+    border-radius:23px;
+    overflow:hidden;
+    box-shadow:var(--shadow-small);
+    transition:.4s;
+}
+
+.theme-card:hover{
+    transform:translateY(-8px);
+}
+
+.theme-image{
+    height:100%;
+}
+
+.theme-image img{
+    height:100%;
+    object-fit:cover;
+}
+
+.theme-content{
+    padding:25px;
+}
+
+.theme-content .icon{
+    font-size:30px;
+}
+
+.theme-content h3{
+    color:var(--green-dark);
+    margin:5px 0 8px;
+    font-size:20px;
+}
+
+.theme-content p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* BÀI HỌC */
+.lesson{
+    background:var(--pink-light);
+}
+
+.lesson-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.lesson-card{
+    position:relative;
+    background:white;
+    border-radius:23px;
+    overflow:hidden;
+    box-shadow:var(--shadow-small);
+    transition:.45s;
+}
+
+.lesson-card:hover{
+    transform:translateY(-10px);
+}
+
+.lesson-photo{
+    height:220px;
+}
+
+.lesson-photo img{
+    height:100%;
+    object-fit:cover;
+}
+
+.lesson-body{
+    padding:25px;
+}
+
+.lesson-body .lesson-icon{
+    font-size:30px;
+}
+
+.lesson-body h3{
+    color:var(--green-dark);
+    font-size:20px;
+    margin:6px 0 8px;
+}
+
+.lesson-body p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* THÔNG ĐIỆP */
+.message{
+    background:
+        linear-gradient(
+            rgba(21,63,52,.87),
+            rgba(9,38,31,.93)
+        ),
+        url("https://bbt.1cdn.vn/thumbs/1200x800/2024/06/27/c025837938cb9b95c2da.jpg")
+        center/cover fixed;
+    color:white;
+    text-align:center;
+}
+
+.message-content{
+    max-width:950px;
+    margin:auto;
+}
+
+.message h2{
+    font-family:"Playfair Display",serif;
+    font-size:60px;
+    line-height:1.15;
+    margin:15px 0 25px;
+}
+
+.message p{
+    font-size:18px;
+    color:#e0ebe7;
+}
+
+.message-highlight{
+    margin-top:35px;
+    padding:25px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(10px);
+}
+
+/* GALLERY */
+.gallery{
+    background:white;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:230px;
+    gap:15px;
+}
+
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.gallery-item:nth-child(1){
+    grid-column:span 2;
+    grid-row:span 2;
+}
+
+.gallery-item:nth-child(5){
+    grid-row:span 2;
+}
+
+.gallery-item img{
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.1);
+}
+
+.gallery-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:flex-end;
+    padding:22px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.8));
+    opacity:0;
+    transition:.4s;
+}
+
+.gallery-item:hover .gallery-overlay{
+    opacity:1;
+}
+
+.gallery-overlay h3{
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+}
+
+/* KẾT THÚC */
+.end{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:
+        linear-gradient(
+            rgba(8,35,28,.65),
+            rgba(8,35,28,.9)
+        ),
+        url("https://images.baodantoc.vn/uploads/2022/Th%C3%A1ng%205/Ng%C3%A0y_19/NGOC/LA14.jpg")
+        center/cover fixed;
+}
+
+.end-content{
+    max-width:950px;
+}
+
+.end h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(45px,7vw,80px);
+    line-height:1.1;
+    margin:15px 0 30px;
+}
+
+.end p{
+    font-size:19px;
+    color:#e2ebe8;
+}
+
+.end-box{
+    margin-top:35px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(12px);
+}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    background:rgba(0,0,0,.93);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal img{
+    width:auto;
+    max-width:95%;
+    max-height:90vh;
+    border-radius:15px;
+    box-shadow:0 30px 100px rgba(0,0,0,.7);
+}
+
+.modal-close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:45px;
+    cursor:pointer;
+}
+
+/* TOP */
+#topButton{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:var(--pink);
+    color:white;
+    font-size:21px;
+    cursor:pointer;
+    z-index:500;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    box-shadow:var(--shadow-small);
+}
+
+#topButton.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* REVEAL */
+.reveal{
+    opacity:0;
+    transform:translateY(45px);
+    transition:opacity .9s ease,transform .9s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FOOTER */
+footer{
+    background:#061b16;
+    color:#9db3ac;
+    text-align:center;
+    padding:35px 20px;
+}
+
+footer strong{
+    color:#f0beca;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .intro-grid,
+    .author-layout,
+    .content-layout,
+    .stage{
+        grid-template-columns:1fr;
+    }
+
+    .stage:nth-child(even){
+        direction:ltr;
+    }
+
+    .three-parts{
+        grid-template-columns:1fr;
+    }
+
+    .route-images{
+        grid-template-columns:1fr;
+    }
+
+    .timeline-line{
+        display:none;
+    }
+
+    .timeline-item{
+        width:100%;
+    }
+
+    .timeline-item:nth-child(even),
+    .timeline-item:nth-child(odd){
+        margin-left:0;
+        margin-right:0;
+    }
+
+    .timeline-dot{
+        display:none;
+    }
+
+    .lesson-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery-item:nth-child(1){
+        grid-column:span 2;
+    }
+
+    .theme-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    section{
+        padding:75px 5%;
+    }
+
+    .hero h1{
+        font-size:62px;
+    }
+
+    .hero-subtitle{
+        font-size:16px;
+    }
+
+    .book-cover,
+    .author-image,
+    .content-photo,
+    .stage-image{
+        height:430px;
+    }
+
+    .route-image{
+        height:300px;
+    }
+
+    .fact-grid,
+    .author-facts,
+    .lesson-grid,
+    .gallery-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item:nth-child(1){
+        grid-column:span 1;
+        grid-row:span 1;
+    }
+
+    .theme-card{
+        grid-template-columns:120px 1fr;
+    }
+
+    .message h2{
+        font-size:43px;
+    }
+
+    .section-number{
+        display:none;
+    }
+}
+</style>
 </head>
 
-</div>
 <body>
 
-    <div class="scan-line-bg"></div>
-    <div class="particles-bg">
-        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<!-- LOADER -->
+<div class="page-loader" id="loader">
+    <div class="loader-content">
+        <div class="loader-lotus">🌸</div>
+        <p>ĐANG MỞ CÂU CHUYỆN...</p>
     </div>
+</div>
 
-    <div id="welcome-overlay">
-        <button class="start-web-btn" onclick="startWebsite()">Vào Xem Bảng Giá ✨</button>
-    </div>
+<!-- HEADER -->
+<header id="header">
+    <div class="navbar">
 
-    <audio id="bg-music" src="AQMbjy3W4ql7zhH5U-E_30DEBj5CtmsqUzRqf6nYUn-HzqF0_Ki_wt31WZb02N8WhLF6Ke2Gm07RVWaecqlwSfTOuOgBqwg-2jjO.mp3" loop></audio>
-
-    <div class="header-container">
-        <div class="avatar-wrapper">
-            <img class="avatar" src="00401f37-5f47-448a-8cc1-74a0a16fc700.jpg" alt="Avatar">
+        <div class="logo">
+            Búp <span>Sen</span> Xanh
         </div>
-        <div class="badge">✦ DỊCH VỤ CÀY THUÊ ✦</div>
-        <h1 id="web-title">BẢNG GIÁ CÀY THUÊ</h1>
-        <div class="sub-features">Giá rẻ • Uy tín • Nhanh chóng</div>
-        <div class="username-tag"><span>●</span> its_zenk</div>
+
+        <div class="nav-links">
+
+            <a href="#tacgia">Tác giả</a>
+            <a href="#tacpham">Tác phẩm</a>
+            <a href="#cautruc">Mạch truyện</a>
+            <a href="#hanhtrinh">Hành trình</a>
+            <a href="#noidung">Nội dung</a>
+            <a href="#giatri">Giá trị</a>
+            <a href="#baihoc">Bài học</a>
+            <a href="#thongdiep">Thông điệp</a>
+
+        </div>
+
     </div>
+</header>
+
+<div class="floating-lotus lotus-1">🌸</div>
+<div class="floating-lotus lotus-2">🌸</div>
+<div class="floating-lotus lotus-3">🌸</div>
+
+
+<!-- =========================================================
+     01 MỞ ĐẦU
+========================================================= -->
+
+<section class="hero" id="mo-dau">
+
+    <div class="hero-content">
+
+        <div class="hero-kicker">
+            Bài thuyết trình văn học
+        </div>
+
+        <h1>
+            Búp Sen <span>Xanh</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Hành trình từ cội nguồn quê hương,
+            qua những năm tháng học tập và trải nghiệm,
+            đến bước ngoặt lớn của tuổi hai mươi.
+        </p>
+
+        <div class="hero-author">
+            Tác giả: Sơn Tùng
+        </div>
+
+        <a class="hero-button" href="#tacgia">
+            Bắt đầu hành trình ↓
+        </a>
+
+    </div>
+
+    <div class="scroll-down">
+        CUỘN ĐỂ KHÁM PHÁ
+        <span>↓</span>
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     02 TÁC GIẢ
+========================================================= -->
+
+<section id="tacgia" class="author">
+
+    <div class="section-number">02</div>
+
+    <div class="container">
+
+        <div class="author-layout">
+
+            <div class="image-card author-image reveal">
+
+                <img
+                    src="https://static.vinwonders.com/production/cum-di-tich-lang-hoang-tru.jpg"
+                    alt="Hoàng Trù"
+                >
+
+                <div class="image-caption">
+                    <small>KHÔNG GIAN GẮN VỚI TÁC PHẨM</small>
+                    <h3>Hoàng Trù – quê ngoại</h3>
+                </div>
+
+            </div>
+
+            <div class="author-text reveal">
+
+                <div class="eyebrow">
+                    02 · Tác giả
+                </div>
+
+                <h2>
+                    Sơn Tùng
+                </h2>
+
+                <p>
+                    Sơn Tùng là nhà văn Việt Nam, tên thật là Bùi Sơn Tùng
+                    (1928–2021), được biết đến với nhiều sáng tác viết về
+                    Hồ Chí Minh, các nhân vật lịch sử và những vấn đề gắn với
+                    lịch sử dân tộc.
+                </p>
+
+                <p>
+                    Với <b>Búp Sen Xanh</b>, nhà văn dành nhiều công sức
+                    sưu tầm tư liệu và xây dựng một thế giới văn học
+                    xoay quanh những năm tháng đầu đời của nhân vật.
+                </p>
+
+                <p>
+                    Điểm đáng chú ý của tác phẩm là sự kết hợp giữa
+                    những tư liệu lịch sử với cách kể chuyện giàu hình ảnh,
+                    cảm xúc và chú trọng đến đời sống gia đình,
+                    quê hương cũng như quá trình hình thành nhân cách.
+                </p>
+
+                <div class="author-facts">
+
+                    <div class="author-fact">
+                        <strong>1928 – 2021</strong>
+                        <span>Thời gian sống</span>
+                    </div>
+
+                    <div class="author-fact">
+                        <strong>Văn học lịch sử</strong>
+                        <span>Mảng sáng tác nổi bật</span>
+                    </div>
+
+                </div>
+
+                <div class="quote">
+                    Từ những điều rất bình dị của tuổi thơ,
+                    tác giả từng bước làm nổi bật quá trình
+                    hình thành một nhân cách lớn.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     03 TÁC PHẨM
+========================================================= -->
+
+<section id="tacpham" class="intro">
+
+    <div class="section-number">03</div>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                03 · Tác phẩm
+            </div>
+
+            <h2>
+                Búp Sen Xanh
+            </h2>
+
+            <p>
+                Một hành trình văn học đi từ những năm tháng đầu đời
+                đến ngưỡng cửa của một quyết định lớn.
+            </p>
+
+        </div>
+
+        <div class="intro-grid">
+
+            <div class="image-card book-cover reveal">
+
+                <img
+                    src="https://product.hstatic.net/200000904433/product/25_206e1307564a41cd95eff1f946b8a6b8_master.jpg"
+                    alt="Bìa sách Búp Sen Xanh"
+                >
+
+                <div class="image-caption">
+
+                    <small>TÁC PHẨM</small>
+
+                    <h3>Búp Sen Xanh</h3>
+
+                </div>
+
+            </div>
+
+            <div class="intro-text reveal">
+
+                <div class="eyebrow">
+                    Giới thiệu
+                </div>
+
+                <h3>
+                    Một câu chuyện về cội nguồn,
+                    sự trưởng thành và khát vọng.
+                </h3>
+
+                <p>
+                    <b>Búp Sen Xanh</b> của nhà văn Sơn Tùng là tác phẩm
+                    tái hiện những năm tháng tuổi thơ, niên thiếu và tuổi hai mươi
+                    của Nguyễn Sinh Cung – Nguyễn Tất Thành.
+                </p>
+
+                <p>
+                    Tác phẩm đưa người đọc trở về với không gian quê hương
+                    xứ Nghệ, nơi gia đình, truyền thống và những câu chuyện
+                    đời thường góp phần hình thành tâm hồn của một cậu bé.
+                </p>
+
+                <p>
+                    Từ đó, câu chuyện mở rộng theo những bước chân nhân vật:
+                    Huế, Dục Thanh, Sài Gòn và cuối cùng là Bến Nhà Rồng –
+                    nơi một chặng đường tuổi trẻ khép lại và một hành trình mới bắt đầu.
+                </p>
+
+                <div class="fact-grid">
+
+                    <div class="fact">
+                        <strong>Sơn Tùng</strong>
+                        <span>Tác giả</span>
+                    </div>
+
+                    <div class="fact">
+                        <strong>Tiểu thuyết</strong>
+                        <span>Thể loại</span>
+                    </div>
+
+                    <div class="fact">
+                        <strong>3 phần</strong>
+                        <span>Kết cấu</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     04 HOÀN CẢNH / MẠCH TRUYỆN
+========================================================= -->
+
+<section id="cautruc" class="structure">
+
+    <div class="section-number">04</div>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                04 · Hoàn cảnh / Mạch truyện
+            </div>
+
+            <h2>
+                Ba chặng đường lớn
+            </h2>
+
+            <p>
+                Tác phẩm được chia thành ba phần,
+                tương ứng với những bước trưởng thành quan trọng của nhân vật.
+            </p>
+
+        </div>
+
+        <div class="three-parts">
+
+            <div class="part-box reveal">
+
+                <div class="image-card part-image">
+
+                    <img
+                        src="https://bbt.1cdn.vn/thumbs/1200x800/2024/06/27/c025837938cb9b95c2da.jpg"
+                        alt="Làng Sen"
+                    >
+
+                </div>
+
+                <div class="part-content">
+
+                    <div class="part-number">
+                        PHẦN I
+                    </div>
+
+                    <h3>
+                        Thời thơ ấu
+                    </h3>
+
+                    <p>
+                        Tập trung vào gia đình, quê hương,
+                        những năm tháng đầu đời và những hạt mầm đầu tiên
+                        của nhân cách.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="part-box reveal">
+
+                <div class="image-card part-image">
+
+                    <img
+                        src="https://cdn.kienthuc.net.vn/images/cf739f51f3276a5be16e9cbb75eb6705677b929f952f8288620ae163ad947fba12f5ad5638fa9d0d221b01ba9c3a24754c6e26fb76ab3b82862cf4f4d5f7c3d57c825bce9f1155ed092fc33a5de377b734ea4d0d7ed2ffaad3577d8227d9ce98824866efba8f65a05fa3d1499cd4b90b/loat-anh-quy-gia-it-nguoi-biet-ve-co-do-hue-nam-1910-Hinh-2.jpg"
+                        alt="Huế xưa"
+                    >
+
+                </div>
+
+                <div class="part-content">
+
+                    <div class="part-number">
+                        PHẦN II
+                    </div>
+
+                    <h3>
+                        Thời niên thiếu
+                    </h3>
+
+                    <p>
+                        Nhân vật rời quê, tiếp xúc với những môi trường
+                        học tập và xã hội rộng lớn hơn, từ đó mở rộng nhận thức.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="part-box reveal">
+
+                <div class="image-card part-image">
+
+                    <img
+                        src="https://media.gody.vn/images/binh-thuan/truong-duc-thanh/10-2016/20161020110641-truong-duc-thanh-phan-thiet-gody%20%287%29.jpg"
+                        alt="Dục Thanh"
+                    >
+
+                </div>
+
+                <div class="part-content">
+
+                    <div class="part-number">
+                        PHẦN III
+                    </div>
+
+                    <h3>
+                        Tuổi hai mươi
+                    </h3>
+
+                    <p>
+                        Những suy nghĩ về đất nước, con người
+                        và tương lai ngày càng rõ ràng,
+                        dẫn đến bước ngoặt tại Bến Nhà Rồng.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2 ẢNH ĐƯỢC BỔ SUNG VÀO MẠCH TRUYỆN -->
+
+        <div class="route-images">
+
+            <div class="image-card route-image reveal">
+
+                <img
+                    src="https://static.vinwonders.com/production/cum-di-tich-lang-hoang-tru.jpg"
+                    alt="Hoàng Trù xưa"
+                >
+
+                <div class="image-caption">
+
+                    <small>CỘI NGUỒN</small>
+
+                    <h3>
+                        Hoàng Trù – nơi lưu giữ ký ức tuổi thơ
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="image-card route-image reveal">
+
+                <img
+                    src="https://cdn.kienthuc.net.vn/images/cf739f51f3276a5be16e9cbb75eb6705677b929f952f8288620ae163ad947fba12f5ad5638fa9d0d221b01ba9c3a24754c6e26fb76ab3b82862cf4f4d5f7c3d57c825bce9f1155ed092fc33a5de377b734ea4d0d7ed2ffaad3577d8227d9ce98824866efba8f65a05fa3d1499cd4b90b/loat-anh-quy-gia-it-nguoi-biet-ve-co-do-hue-nam-1910-Hinh-2.jpg"
+                    alt="Huế xưa"
+                >
+
+                <div class="image-caption">
+
+                    <small>MỞ RỘNG NHẬN THỨC</small>
+
+                    <h3>
+                        Huế xưa – không gian của những năm tháng học tập
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     05 → 09 HÀNH TRÌNH 5 GIAI ĐOẠN
+========================================================= -->
+
+<section id="hanhtrinh" class="stage-section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                05 · Hành trình
+            </div>
+
+            <h2>
+                Đi theo từng giai đoạn của tác phẩm
+            </h2>
+
+            <p>
+                Không chỉ thay đổi địa điểm,
+                mỗi chặng đường còn đánh dấu một bước phát triển
+                trong nhận thức và tình cảm của nhân vật.
+            </p>
+
+        </div>
+
+
+        <!-- GIAI ĐOẠN 1 -->
+
+        <div class="stage">
+
+            <div class="image-card stage-image reveal">
+
+                <img
+                    src="https://bbt.1cdn.vn/thumbs/1200x800/2024/06/27/c025837938cb9b95c2da.jpg"
+                    alt="Làng Sen"
+                >
+
+                <div class="image-caption">
+
+                    <small>GIAI ĐOẠN 1 · THỜI THƠ ẤU</small>
+
+                    <h3>Làng Sen</h3>
+
+                </div>
+
+            </div>
+
+            <div class="stage-text reveal">
+
+                <div class="stage-number">
+                    GIAI ĐOẠN 1 · CỘI NGUỒN
+                </div>
+
+                <h3>
+                    Làng Sen – nơi bắt đầu từ gia đình và quê hương
+                </h3>
+
+                <p>
+                    Những trang đầu đưa người đọc về miền quê xứ Nghệ,
+                    nơi cuộc sống còn giản dị nhưng giàu truyền thống.
+                    Nhân vật được bao bọc bởi gia đình,
+                    bởi cảnh vật và những sinh hoạt rất đỗi thân thuộc.
+                </p>
+
+                <p>
+                    Điều quan trọng ở giai đoạn này không phải những biến cố lớn,
+                    mà là những điều nhỏ bé được tích lũy từng ngày:
+                    tình yêu thương, sự hiếu thảo, lòng ham học
+                    và sự nhạy cảm trước cuộc sống.
+                </p>
+
+                <div class="stage-points">
+
+                    <div class="stage-point">
+                        <strong>Gia đình:</strong>
+                        là môi trường đầu tiên hình thành nhân cách.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Quê hương:</strong>
+                        tạo nên tình cảm gắn bó với đất và người xứ Nghệ.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Tuổi thơ:</strong>
+                        đặt những “hạt giống” đầu tiên cho sự trưởng thành.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIAI ĐOẠN 2 -->
+
+        <div class="stage">
+
+            <div class="image-card stage-image reveal">
+
+                <img
+                    src="https://static.vinwonders.com/production/cum-di-tich-lang-hoang-tru.jpg"
+                    alt="Hoàng Trù"
+                >
+
+                <div class="image-caption">
+
+                    <small>GIAI ĐOẠN 2 · THỜI THƠ ẤU</small>
+
+                    <h3>Hoàng Trù</h3>
+
+                </div>
+
+            </div>
+
+            <div class="stage-text reveal">
+
+                <div class="stage-number">
+                    GIAI ĐOẠN 2 · QUÊ NGOẠI
+                </div>
+
+                <h3>
+                    Hoàng Trù – ký ức gia đình và những năm tháng đầu đời
+                </h3>
+
+                <p>
+                    Hoàng Trù gắn với gia đình bên ngoại,
+                    với không gian sống đã lưu giữ nhiều ký ức của tuổi thơ.
+                    Những con người gần gũi trong gia đình
+                    góp phần tạo nên thế giới tình cảm đầu tiên của nhân vật.
+                </p>
+
+                <p>
+                    Qua những trang viết về gia đình,
+                    nhân vật hiện lên không phải như một hình tượng xa cách,
+                    mà trước hết là một cậu bé biết yêu thương,
+                    biết quan tâm và biết suy nghĩ.
+                </p>
+
+                <div class="stage-points">
+
+                    <div class="stage-point">
+                        <strong>Không gian:</strong>
+                        quê ngoại trở thành một phần ký ức sâu đậm.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Tình cảm:</strong>
+                        gia đình là điểm tựa tinh thần.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Nhân cách:</strong>
+                        những phẩm chất tốt đẹp được hình thành từ đời sống bình dị.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIAI ĐOẠN 3 -->
+
+        <div class="stage">
+
+            <div class="image-card stage-image reveal">
+
+                <img
+                    src="https://cdn.kienthuc.net.vn/images/cf739f51f3276a5be16e9cbb75eb6705677b929f952f8288620ae163ad947fba12f5ad5638fa9d0d221b01ba9c3a24754c6e26fb76ab3b82862cf4f4d5f7c3d57c825bce9f1155ed092fc33a5de377b734ea4d0d7ed2ffaad3577d8227d9ce98824866efba8f65a05fa3d1499cd4b90b/loat-anh-quy-gia-it-nguoi-biet-ve-co-do-hue-nam-1910-Hinh-2.jpg"
+                    alt="Huế xưa"
+                >
+
+                <div class="image-caption">
+
+                    <small>GIAI ĐOẠN 3 · THỜI NIÊN THIẾU</small>
+
+                    <h3>Huế xưa</h3>
+
+                </div>
+
+            </div>
+
+            <div class="stage-text reveal">
+
+                <div class="stage-number">
+                    GIAI ĐOẠN 3 · MỞ RỘNG THẾ GIỚI
+                </div>
+
+                <h3>
+                    Huế – bước ra khỏi không gian quê nhà
+                </h3>
+
+                <p>
+                    Khi đến Huế, nhân vật tiếp xúc với một môi trường
+                    rộng lớn và phức tạp hơn.
+                    Việc học tập cùng những trải nghiệm trong đời sống
+                    giúp cậu có thêm cơ hội quan sát xã hội.
+                </p>
+
+                <p>
+                    Đây là bước chuyển quan trọng:
+                    từ một thế giới chủ yếu xoay quanh gia đình và làng quê,
+                    nhân vật bắt đầu nhìn rộng hơn về đất nước,
+                    con người và những vấn đề của xã hội.
+                </p>
+
+                <div class="stage-points">
+
+                    <div class="stage-point">
+                        <strong>Học tập:</strong>
+                        tri thức mở rộng cách nhìn về thế giới.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Quan sát:</strong>
+                        cuộc sống bên ngoài khiến nhân vật suy nghĩ nhiều hơn.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Nhận thức:</strong>
+                        tình yêu quê hương dần mở rộng thành tình cảm với đất nước.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIAI ĐOẠN 4 -->
+
+        <div class="stage">
+
+            <div class="image-card stage-image reveal">
+
+                <img
+                    src="https://media.gody.vn/images/binh-thuan/truong-duc-thanh/10-2016/20161020110641-truong-duc-thanh-phan-thiet-gody%20%287%29.jpg"
+                    alt="Trường Dục Thanh"
+                >
+
+                <div class="image-caption">
+
+                    <small>GIAI ĐOẠN 4 · TUỔI HAI MƯƠI</small>
+
+                    <h3>Dục Thanh</h3>
+
+                </div>
+
+            </div>
+
+            <div class="stage-text reveal">
+
+                <div class="stage-number">
+                    GIAI ĐOẠN 4 · TRƯỞNG THÀNH
+                </div>
+
+                <h3>
+                    Dục Thanh – tri thức gắn với trách nhiệm
+                </h3>
+
+                <p>
+                    Dục Thanh đánh dấu một giai đoạn nhân vật
+                    có thêm những trải nghiệm về giáo dục,
+                    về thanh niên và về cuộc sống.
+                </p>
+
+                <p>
+                    Những suy nghĩ về đất nước ngày càng trở nên rõ ràng.
+                    Nhân vật không chỉ muốn hiểu cuộc sống,
+                    mà còn bắt đầu suy nghĩ về việc mình có thể làm gì
+                    trước hoàn cảnh của dân tộc.
+                </p>
+
+                <div class="stage-points">
+
+                    <div class="stage-point">
+                        <strong>Tri thức:</strong>
+                        học không chỉ để biết mà còn để hiểu.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Trách nhiệm:</strong>
+                        hiểu hoàn cảnh đất nước để suy nghĩ về tương lai.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Khát vọng:</strong>
+                        mong muốn tìm kiếm một con đường có ý nghĩa.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIAI ĐOẠN 5 -->
+
+        <div class="stage">
+
+            <div class="image-card stage-image reveal">
+
+                <img
+                    src="https://photo.znews.vn/Uploaded/spuoouo/2025_10_20/Bennharong_7.jpg"
+                    alt="Bến Nhà Rồng"
+                >
+
+                <div class="image-caption">
+
+                    <small>GIAI ĐOẠN 5 · BƯỚC NGOẶT</small>
+
+                    <h3>Bến Nhà Rồng</h3>
+
+                </div>
+
+            </div>
+
+            <div class="stage-text reveal">
+
+                <div class="stage-number">
+                    GIAI ĐOẠN 5 · BƯỚC NGOẶT
+                </div>
+
+                <h3>
+                    Bến Nhà Rồng – từ suy nghĩ đến hành động
+                </h3>
+
+                <p>
+                    Bến Nhà Rồng là điểm hội tụ của cả hành trình.
+                    Những trải nghiệm từ gia đình, quê hương,
+                    học tập và cuộc sống đã dần tạo nên một quyết định lớn.
+                </p>
+
+                <p>
+                    Ngày 5/6/1911, Nguyễn Tất Thành rời Bến Nhà Rồng,
+                    mở đầu chuyến đi ra nước ngoài để tìm con đường
+                    giải phóng dân tộc.
+                    Trong mạch truyện, đây là thời điểm tuổi trẻ
+                    chuyển thành hành động và khát vọng được đặt trước thử thách.
+                </p>
+
+                <div class="stage-points">
+
+                    <div class="stage-point">
+                        <strong>Điểm hội tụ:</strong>
+                        mọi trải nghiệm trước đó góp phần dẫn đến quyết định.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Khát vọng:</strong>
+                        mong muốn tìm hiểu thế giới để tìm một hướng đi cho dân tộc.
+                    </div>
+
+                    <div class="stage-point">
+                        <strong>Bước ngoặt:</strong>
+                        một hành trình mới bắt đầu từ Bến Nhà Rồng.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     10 NỘI DUNG CHÍNH
+========================================================= -->
+
+<section id="noidung" class="content">
+
+    <div class="section-number">10</div>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                10 · Nội dung chính
+            </div>
+
+            <h2>
+                Quá trình một con người trưởng thành
+            </h2>
+
+            <p>
+                Tác phẩm không chỉ kể một hành trình,
+                mà còn kể quá trình hình thành tình cảm,
+                nhận thức và khát vọng.
+            </p>
+
+        </div>
+
+        <div class="content-layout">
+
+            <div class="image-card content-photo reveal">
+
+                <img
+                    src="https://cdn.nhandan.vn/images/HvOYxOL7S_B5gKLe14Wz7yKQ7DsZI8lpduhIjgA8GzPuChq04y3aN0n9-z9-3flsOHO2ECDL8TKfhzMKT-RpKZQ-aUurfSoLCA21_kumsFLRGe4lGq36LMTpx7u4CfHY/img-2683-6280.jpg.avif"
+                    alt="Quê hương xứ Nghệ và hoa sen"
+                >
+
+                <div class="image-caption">
+
+                    <small>KHÔNG GIAN QUÊ HƯƠNG</small>
+
+                    <h3>
+                        Hương sen và miền quê xứ Nghệ
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="content-text reveal">
+
+                <div class="eyebrow">
+                    Nội dung trọng tâm
+                </div>
+
+                <h3>
+                    Tác phẩm không chỉ kể một hành trình,
+                    mà kể quá trình một con người trưởng thành.
+                </h3>
+
+                <p>
+                    Nếu nhìn toàn bộ tác phẩm như một đường dây phát triển,
+                    ta thấy mỗi giai đoạn đều bổ sung một yếu tố mới
+                    cho nhân vật.
+                </p>
+
+                <div class="content-list">
+
+                    <div>
+                        <strong>01 · Gia đình và quê hương</strong><br>
+                        Là nền tảng hình thành tình cảm,
+                        nếp sống và những phẩm chất đầu tiên.
+                    </div>
+
+                    <div>
+                        <strong>02 · Học tập và tri thức</strong><br>
+                        Giúp nhân vật mở rộng tầm nhìn
+                        vượt ra khỏi phạm vi làng quê.
+                    </div>
+
+                    <div>
+                        <strong>03 · Trải nghiệm cuộc sống</strong><br>
+                        Những điều mắt thấy, tai nghe
+                        khiến suy nghĩ về xã hội ngày càng sâu sắc.
+                    </div>
+
+                    <div>
+                        <strong>04 · Tình thương con người</strong><br>
+                        Sự quan tâm tới cuộc sống của người dân
+                        trở thành một nét quan trọng trong thế giới tinh thần.
+                    </div>
+
+                    <div>
+                        <strong>05 · Khát vọng tìm đường</strong><br>
+                        Nhân vật không dừng lại ở suy nghĩ
+                        mà hướng tới một hành động có ý nghĩa.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     11 GIÁ TRỊ
+========================================================= -->
+
+<section id="giatri" class="themes">
+
+    <div class="section-number">11</div>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                11 · Giá trị
+            </div>
+
+            <h2>
+                Những mạch nội dung nổi bật
+            </h2>
+
+            <p>
+                Bên dưới câu chuyện lịch sử là những vấn đề
+                rất gần với quá trình trưởng thành của mỗi con người.
+            </p>
+
+        </div>
+
+        <div class="theme-grid">
+
+            <div class="theme-card reveal">
+
+                <div class="theme-image">
+
+                    <img
+                        src="https://static.vinwonders.com/production/cum-di-tich-lang-hoang-tru.jpg"
+                        alt="Hoàng Trù"
+                    >
+
+                </div>
+
+                <div class="theme-content">
+
+                    <div class="icon">🏡</div>
+
+                    <h3>
+                        Cội nguồn gia đình
+                    </h3>
+
+                    <p>
+                        Gia đình và quê hương xuất hiện như cái nôi
+                        nuôi dưỡng tâm hồn, tình cảm và nhân cách.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="theme-card reveal">
+
+                <div class="theme-image">
+
+                    <img
+                        src="https://cdn.kienthuc.net.vn/images/cf739f51f3276a5be16e9cbb75eb6705677b929f952f8288620ae163ad947fba12f5ad5638fa9d0d221b01ba9c3a24754c6e26fb76ab3b82862cf4f4d5f7c3d57c825bce9f1155ed092fc33a5de377b734ea4d0d7ed2ffaad3577d8227d9ce98824866efba8f65a05fa3d1499cd4b90b/loat-anh-quy-gia-it-nguoi-biet-ve-co-do-hue-nam-1910-Hinh-2.jpg"
+                        alt="Huế xưa"
+                    >
+
+                </div>
+
+                <div class="theme-content">
+
+                    <div class="icon">📚</div>
+
+                    <h3>
+                        Giá trị của học tập
+                    </h3>
+
+                    <p>
+                        Học tập giúp con người mở rộng hiểu biết,
+                        biết quan sát và đặt câu hỏi trước cuộc sống.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="theme-card reveal">
+
+                <div class="theme-image">
+
+                    <img
+                        src="https://media.gody.vn/images/binh-thuan/truong-duc-thanh/10-2016/20161020110641-truong-duc-thanh-phan-thiet-gody%20%287%29.jpg"
+                        alt="Dục Thanh"
+                    >
+
+                </div>
+
+                <div class="theme-content">
+
+                    <div class="icon">🌱</div>
+
+                    <h3>
+                        Quá trình trưởng thành
+                    </h3>
+
+                    <p>
+                        Con người trưởng thành qua học tập,
+                        trải nghiệm, suy nghĩ và lựa chọn.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="theme-card reveal">
+
+                <div class="theme-image">
+
+                    <img
+                        src="https://photo.znews.vn/Uploaded/spuoouo/2025_10_20/Bennharong_7.jpg"
+                        alt="Bến Nhà Rồng"
+                    >
+
+                </div>
+
+                <div class="theme-content">
+
+                    <div class="icon">🌏</div>
+
+                    <h3>
+                        Khát vọng và hành động
+                    </h3>
+
+                    <p>
+                        Suy nghĩ chỉ thực sự trở thành giá trị
+                        khi được biến thành hành động có mục đích.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     12 BÀI HỌC
+========================================================= -->
+
+<section id="baihoc" class="lesson">
+
+    <div class="section-number">12</div>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                12 · Bài học
+            </div>
+
+            <h2>
+                Điều tác phẩm để lại cho người trẻ
+            </h2>
+
+            <p>
+                Từ hành trình của nhân vật,
+                chúng ta có thể liên hệ với chính quá trình học tập
+                và trưởng thành của mình.
+            </p>
+
+        </div>
+
+        <div class="lesson-grid">
+
+            <div class="lesson-card reveal">
+
+                <div class="lesson-photo">
+
+                    <img
+                        src="https://bbt.1cdn.vn/thumbs/1200x800/2024/06/27/c025837938cb9b95c2da.jpg"
+                        alt="Quê hương"
+                    >
+
+                </div>
+
+                <div class="lesson-body">
+
+                    <div class="lesson-icon">🌿</div>
+
+                    <h3>
+                        1. Biết trân trọng cội nguồn
+                    </h3>
+
+                    <p>
+                        Mỗi người đều có một nơi để bắt đầu.
+                        Quê hương và gia đình không chỉ là ký ức
+                        mà còn góp phần tạo nên cách ta sống và suy nghĩ.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="lesson-card reveal">
+
+                <div class="lesson-photo">
+
+                    <img
+                        src="https://cdn.kienthuc.net.vn/images/cf739f51f3276a5be16e9cbb75eb6705677b929f952f8288620ae163ad947fba12f5ad5638fa9d0d221b01ba9c3a24754c6e26fb76ab3b82862cf4f4d5f7c3d57c825bce9f1155ed092fc33a5de377b734ea4d0d7ed2ffaad3577d8227d9ce98824866efba8f65a05fa3d1499cd4b90b/loat-anh-quy-gia-it-nguoi-biet-ve-co-do-hue-nam-1910-Hinh-2.jpg"
+                        alt="Huế"
+                    >
+
+                </div>
+
+                <div class="lesson-body">
+
+                    <div class="lesson-icon">📖</div>
+
+                    <h3>
+                        2. Học để hiểu thế giới
+                    </h3>
+
+                    <p>
+                        Học tập không chỉ nhằm đạt điểm số.
+                        Tri thức giúp chúng ta nhìn rộng hơn,
+                        hiểu sâu hơn và biết đặt những câu hỏi có ý nghĩa.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="lesson-card reveal">
+
+                <div class="lesson-photo">
+
+                    <img
+                        src="https://media.gody.vn/images/binh-thuan/truong-duc-thanh/10-2016/20161020110641-truong-duc-thanh-phan-thiet-gody%20%287%29.jpg"
+                        alt="Dục Thanh"
+                    >
+
+                </div>
+
+                <div class="lesson-body">
+
+                    <div class="lesson-icon">🌱</div>
+
+                    <h3>
+                        3. Trưởng thành từ trải nghiệm
+                    </h3>
+
+                    <p>
+                        Mỗi trải nghiệm, dù vui hay khó khăn,
+                        đều có thể trở thành một bài học
+                        nếu chúng ta biết suy ngẫm.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="lesson-card reveal">
+
+                <div class="lesson-photo">
+
+                    <img
+                        src="https://static.vinwonders.com/production/cum-di-tich-lang-hoang-tru.jpg"
+                        alt="Hoàng Trù"
+                    >
+
+                </div>
+
+                <div class="lesson-body">
+
+                    <div class="lesson-icon">❤️</div>
+
+                    <h3>
+                        4. Biết yêu thương con người
+                    </h3>
+
+                    <p>
+                        Một người trẻ không chỉ cần kiến thức
+                        mà còn cần lòng nhân ái và khả năng quan tâm
+                        đến những người xung quanh.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="lesson-card reveal">
+
+                <div class="lesson-photo">
+
+                    <img
+                        src="https://photo.znews.vn/Uploaded/spuoouo/2025_10_20/Bennharong_7.jpg"
+                        alt="Bến Nhà Rồng"
+                    >
+
+                </div>
+
+                <div class="lesson-body">
+
+                    <div class="lesson-icon">🎯</div>
+
+                    <h3>
+                        5. Sống có mục tiêu
+                    </h3>
+
+                    <p>
+                        Mục tiêu giúp con người biết mình muốn đi đâu
+                        và có thêm động lực để vượt qua những trở ngại
+                        trên đường đi.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="lesson-card reveal">
+
+                <div class="lesson-photo">
+
+                    <img
+                        src="https://cdn.nhandan.vn/images/HvOYxOL7S_B5gKLe14Wz7yKQ7DsZI8lpduhIjgA8GzPuChq04y3aN0n9-z9-3flsOHO2ECDL8TKfhzMKT-RpKZQ-aUurfSoLCA21_kumsFLRGe4lGq36LMTpx7u4CfHY/img-2683-6280.jpg.avif"
+                        alt="Hoa sen"
+                    >
+
+                </div>
+
+                <div class="lesson-body">
+
+                    <div class="lesson-icon">🌸</div>
+
+                    <h3>
+                        6. Không ngừng vươn lên
+                    </h3>
+
+                    <p>
+                        Hình ảnh búp sen gợi liên tưởng đến quá trình
+                        lớn lên từng ngày: bắt đầu từ những điều bình dị
+                        và hướng tới những giá trị tốt đẹp hơn.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     13 THÔNG ĐIỆP
+========================================================= -->
+
+<section id="thongdiep" class="message">
+
+    <div class="container">
+
+        <div class="message-content reveal">
+
+            <div class="eyebrow" style="color:#f0beca;">
+                13 · Thông điệp
+            </div>
+
+            <h2>
+                Vì sao lại là<br>
+                “Búp Sen Xanh”?
+            </h2>
+
+            <p>
+                Sen thường gợi đến vẻ đẹp thanh khiết,
+                nhưng một bông sen không xuất hiện ngay lập tức.
+                Nó bắt đầu từ một mầm nhỏ,
+                được nuôi dưỡng qua thời gian rồi mới vươn lên khỏi mặt nước.
+            </p>
+
+            <div class="message-highlight">
+
+                <p>
+                    Cũng giống như vậy, hành trình của nhân vật trong tác phẩm
+                    không bắt đầu bằng một hình tượng hoàn chỉnh.
+                    Đó là quá trình được hình thành từng bước:
+                    <b>từ gia đình → quê hương → học tập → trải nghiệm
+                    → nhận thức → lựa chọn và hành động.</b>
+                </p>
+
+                <br>
+
+                <p>
+                    Vì thế, hình ảnh <b>“búp sen xanh”</b> có thể được cảm nhận
+                    như biểu tượng cho một tuổi trẻ đang lớn lên:
+                    còn nhiều điều phải học hỏi,
+                    nhưng đã mang trong mình những phẩm chất,
+                    tình cảm và khát vọng hướng tới điều tốt đẹp.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     14 KHÔNG GIAN HÌNH ẢNH
+========================================================= -->
+
+<section class="gallery">
+
+    <div class="section-number">14</div>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <div class="eyebrow">
+                14 · Không gian hình ảnh
+            </div>
+
+            <h2>
+                Những dấu ấn còn lại
+            </h2>
+
+            <p>
+                Nhấp vào từng hình ảnh để phóng to.
+            </p>
+
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://bbt.1cdn.vn/thumbs/1200x800/2024/06/27/c025837938cb9b95c2da.jpg"
+                    alt="Làng Sen"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Làng Sen</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://static.vinwonders.com/production/cum-di-tich-lang-hoang-tru.jpg"
+                    alt="Hoàng Trù"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Hoàng Trù</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://cdn.kienthuc.net.vn/images/cf739f51f3276a5be16e9cbb75eb6705677b929f952f8288620ae163ad947fba12f5ad5638fa9d0d221b01ba9c3a24754c6e26fb76ab3b82862cf4f4d5f7c3d57c825bce9f1155ed092fc33a5de377b734ea4d0d7ed2ffaad3577d8227d9ce98824866efba8f65a05fa3d1499cd4b90b/loat-anh-quy-gia-it-nguoi-biet-ve-co-do-hue-nam-1910-Hinh-2.jpg"
+                    alt="Huế xưa"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Huế xưa</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://media.gody.vn/images/binh-thuan/truong-duc-thanh/10-2016/20161020110641-truong-duc-thanh-phan-thiet-gody%20%287%29.jpg"
+                    alt="Dục Thanh"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Dục Thanh</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://photo.znews.vn/Uploaded/spuoouo/2025_10_20/Bennharong_7.jpg"
+                    alt="Bến Nhà Rồng"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Bến Nhà Rồng</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://cdn.nhandan.vn/images/HvOYxOL7S_B5gKLe14Wz7yKQ7DsZI8lpduhIjgA8GzPuChq04y3aN0n9-z9-3flsOHO2ECDL8TKfhzMKT-RpKZQ-aUurfSoLCA21_kumsFLRGe4lGq36LMTpx7u4CfHY/img-2683-6280.jpg.avif"
+                    alt="Hoa sen"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Hoa sen quê hương</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://cdn.nhandan.vn/images/HvOYxOL7S_B5gKLe14Wz7yKQ7DsZI8lpduhIjgA8GzPuChq04y3aN0n9-z9-3flsOHO2ECDL8TKfhzMKT-RpKZQ-aUurfSoLCA21_kumsFLRGe4lGq36LMTpx7u4CfHY/img-20240514-154442-800-x-450-pixel-5716.jpg.avif"
+                    alt="Sen xứ Nghệ"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Sen xứ Nghệ</h3>
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal"
+                 onclick="openImage(this.querySelector('img').src)">
+
+                <img
+                    src="https://images.baodantoc.vn/uploads/2022/Th%C3%A1ng%205/Ng%C3%A0y_19/NGOC/LA14.jpg"
+                    alt="Hoa sen"
+                >
+
+                <div class="gallery-overlay">
+                    <h3>Hình ảnh sen – biểu tượng</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     15 KẾT THÚC
+========================================================= -->
+
+<section class="end">
+
+    <div class="end-content reveal">
+
+        <div class="eyebrow" style="color:#f0beca;">
+            15 · Kết thúc
+        </div>
+
+        <h2>
+            Từ một búp sen nhỏ<br>
+            đến một hành trình lớn
+        </h2>
+
+        <p>
+            <i>Búp Sen Xanh</i> khép lại ở một bước ngoặt,
+            nhưng những điều mà tác phẩm đặt ra vẫn còn tiếp tục:
+            con người được hình thành từ gia đình,
+            được mở rộng bởi tri thức,
+            được thử thách qua trải nghiệm
+            và trưởng thành bằng những lựa chọn của chính mình.
+        </p>
+
+        <div class="end-box">
+
+            <p>
+                <b>
+                    Với người trẻ hôm nay,
+                    bài học quan trọng nhất có lẽ là:
+                    hãy bắt đầu từ những điều nhỏ bé,
+                    không ngừng học hỏi,
+                    biết yêu thương cội nguồn
+                    và dám bước đi khi đã tìm thấy điều mình tin tưởng.
+                </b>
+            </p>
+
+        </div>
+
+        <div style="margin-top:35px;font-size:28px;">
+            🌸
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        <strong>🌸 BÚP SEN XANH · SƠN TÙNG 🌸</strong>
+    </p>
+
+    <p style="margin-top:8px;">
+        Website thuyết trình tác phẩm văn học
+    </p>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="imageModal" onclick="closeImage()">
+
+    <div class="modal-close">
+        ×
+    </div>
+
+    <img id="modalImage" src="" alt="Ảnh phóng to">
 
 </div>
-    <div class="navigation-tabs">
-        <button class="tab-btn active" onclick="switchPage('page-price', this)">
-            <i class="fa-solid fa-tags"></i> 1. Bảng Giá Dịch Vụ
-        </button>
-        <button class="tab-btn" onclick="switchPage('page-order', this)">
-            <i class="fa-solid fa-cart-shopping"></i> 2. Thanh Toán & Đặt Đơn
-        </button>
-    </div>
 
-    <div id="page-price" class="web-page active">
-        <div class="discord-promo">
-            <p>🎁 <strong>ƯU ĐÃI ĐẶC BIỆT:</strong> Ai vô Discord sẽ được <strong>giảm ngay 5%</strong> tổng hóa đơn!</p>
-            <a href="https://discord.com/invite/eZ7JZf3Nuu" target="_blank" class="discord-btn">Tham Gia Discord Ngay</a>
-        </div>
 
-        <div class="services-list" id="main-services-container"></div>
-    </div>
+<button id="topButton">
+    ↑
+</button>
 
-    <div id="page-order" class="web-page">
-        
-        <div class="notice-box">
-            <div class="notice-title">⚠️ LƯU Ý QUAN TRỌNG (BẮT BUỘC 100%)</div>
-            🔑 Tài khoản phải có CODE BACKUP (mã dự phòng) thì shop mới đăng nhập và cày được.<br>
-            ❌ Không có mã dự phòng → shop không thể vào acc.<br>
-            🎥 Hướng dẫn lấy mã: <span style="color:#2563eb; cursor:pointer; font-weight:bold;">https://youtu.be/zO7jFjIjLHE</span><br>
-            👉 Nếu bạn đã lỡ đặt đơn nhưng chưa có mã dự phòng thì shop sẽ hủy đơn và hoàn tiền 100%.<br><br>
-            ⏳ Thời gian hoàn thành: Đơn thông thường: 24-72h | Đơn To: Sẽ lâu hơn tùy vào đơn.
-            Nếu thanh toán bằng thẻ (card) sẽ có thuế từ 10%-30% tùy loại thẻ và mức giá tiền ..
-        </div>
 
-        <div class="payment-container">
-            <div class="payment-box">
-                <h3>💳 Thanh toán bằng số tài khoản ở đây nhé (có nhận card nhé)</h3>
-                <img class="qr-code-img" src="724769937_2199027270885230_912266117950890536_n.jpg" alt="Mã QR Vietcombank NGUYEN VAN THANG">
-            </div>
-        </div>
+<script>
 
-        <div class="step-section">
-            <div class="step-header"><span class="step-number">1</span> Chọn Gói Dịch Vụ Cần Đặt</div>
-            <div class="input-wrapper">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <select id="service-package">
-                  <optgroup label="Cày Level">
-    <option value="Level 1-700: 10k">Level 1-700: 10k</option>
-    <option value="Level 700-1500: 10k">Level 700-1500: 10k</option>
-    <option value="Level 1500-2800: 20k">Level 1500-2800: 20k</option>
-</optgroup>
+/* LOADING */
 
-<!-- Nhóm Leviathan -->
-<optgroup label="Leviathan">
-    <option value="Leviathan 10 mythical: 25k">Leviathan 10 mythical: 25k</option>
-    <option value="Leviathan 20 legendary: 25k">Leviathan 20 legendary: 25k</option>
-</optgroup>
+window.addEventListener("load",function(){
 
-<!-- Nhóm Dungeon -->
-<optgroup label="Dungeon (Ring)">
-    <option value="10 legendary ring random: 80k">10 legendary ring random: 80k</option>
-    <option value="1 legendary ring random: 10k">1 legendary ring random: 10k</option>
-    <option value="1 mythical ring random: 60k">1 mythical ring random: 60k</option>
-    <option value="Ring of Twin Blade IV: 75k">Ring of Twin Blade IV: 75k</option>
-    <option value="Ring of Outlaw IV: 75k">Ring of Outlaw IV: 75k</option>
-    <option value="Ring of Steelheart IV: 70k">Ring of Steelheart IV: 70k</option>
-    <option value="Ring of Arcanist IV: 70k">Ring of Arcanist IV: 70k</option>
-    <option value="Ring of Spirit: 80k">Ring of Spirit: 80k</option>
-    <option value="Ring of Might: 85k">Ring of Might: 85k</option>
-</optgroup>
+    setTimeout(function(){
 
-<!-- Nhóm Draco & Mastery -->
-<optgroup label="Draco & Mastery">
-    <option value="Draco full đai: 40k">Draco full đai: 40k</option>
-    <option value="Dragonheart + 500 mastery: 20k">Dragonheart + 500 mastery: 20k</option>
-    <option value="Dragonstrom + 500 mastery: 20k">Dragonstrom + 500 mastery: 20k</option>
-</optgroup>
+        document
+            .getElementById("loader")
+            .classList.add("hide");
 
-<!-- Nhóm Sword -->
-<optgroup label="Sword">
-    <option value="Yoru v1-v3: 90k">Yoru v1-v3: 90k</option>
-    <option value="CDK (have tushita, yama): 10k">CDK (have tushita, yama): 10k</option>
-    <option value="Tushita: 10k">Tushita: 10k</option>
-    <option value="Yama: 10k">Yama: 10k</option>
-    <option value="Shisui: 10k">Shisui: 10k</option>
-    <option value="Wando: 10k">Wando: 10k</option>
-    <option value="Saishi: 10k">Saishi: 10k</option>
-    <option value="TTK (have 3 legendary sword): 10k">TTK (have 3 legendary sword): 10k</option>
-    <option value="Fox lamp: 30k">Fox lamp: 30k</option>
-</optgroup>
+    },700);
 
-<!-- Nhóm Race -->
-<optgroup label="Race">
-    <option value="Race v1-v3: 10k">Race v1-v3: 10k</option>
-    <option value="Race v4 full gear: 30k">Race v4 full gear: 30k</option>
-    <option value="Race v4 1 gear: 10k">Race v4 1 gear: 10k</option>
-    <option value="Gạt cần: 20k">Gạt cần: 20k</option>
-</optgroup>
-                </select>
-            </div>
-        </div>
+});
 
-        <div class="step-section">
-            <div class="step-header"><span class="step-number">2</span> Thông Tin Tài Khoản Game</div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Tài Khoản (Username)</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-user"></i>
-                        <input type="text" id="game-acc" placeholder="Nhập tên đăng nhập acc">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Mật Khẩu (Password)</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-lock"></i>
-                        <input type="password" id="game-pass" placeholder="Nhập mật khẩu tài khoản">
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Mã bảo mật Cookie / 2FA / Code dự phòng</label>
-                <div class="input-wrapper">
-                    <i class="fa-solid fa-key"></i>
-                    <input type="text" id="game-2fa" placeholder="Nhập chuỗi 2FA, mã dự phòng hoặc cookie liên quan">
-                </div>
-                <span style="font-size:12px; color:#64748b; display:inline-block; margin-top:5px;"><i class="fa-solid fa-circle-info"></i> Không bắt buộc, nhưng có mã dự phòng sẽ giúp đơn chạy nhanh hơn</span>
-            </div>
-        </div>
 
-        <div class="step-section">
-            <div class="step-header"><span class="step-number">3</span> Thông Tin Thẻ Cào (Nếu thanh toán bằng Card)</div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Loại thẻ cào</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-credit-card"></i>
-                        <select id="card-type">
-                            <option value="">Chọn nhà mạng thẻ</option>
-                            <option value="Viettel">Viettel </option>
-                            <option value="Vinaphone">Vinaphone </option>
-                            <option value="Mobifone">Mobifone </option>
-                            <option value="Zing">Zing Card </option>
-                            <option value="Garena">Garena </option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Mệnh giá thẻ</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-coins"></i>
-                        <select id="card-value">
-                            <option value="">Chọn mệnh giá thẻ</option>
-                            <option value="10.000 đ">10.000 đ</option>
-                            <option value="20.000 đ">20.000 đ</option>
-                            <option value="50.000 đ">50.000 đ</option>
-                            <option value="100.000 đ">100.000 đ</option>
-                            <option value="200.000 đ">200.000 đ</option>
-                            <option value="500.000 đ">500.000 đ</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
+/* HEADER */
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Số Seri</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-barcode"></i>
-                        <input type="text" id="card-seri" placeholder="Nhập dãy seri thẻ cào...">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Mã Thẻ (Sau lớp cào)</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-asterisk"></i>
-                        <input type="text" id="card-code" placeholder="Nhập mã bí mật của thẻ...">
-                    </div>
-                </div>
-            </div>
+const header =
+    document.getElementById("header");
 
-            <div class="card-info-text"><i class="fa-solid fa-circle-info"></i> Hệ thống check thẻ tự động trước khi nhận đơn cày nick! (vui lòng nạp thẻ đúng theo đơn cày nếu hơn có thể đặt dịch vụ khác không khuyến khích đặt nhiều)</div>
-            <div class="card-warning"><i class="fa-solid fa-triangle-exclamation"></i> Chú ý: Cố tình nhập sai quá 2 lần sẽ bị hủy thẻ vĩnh viễn!</div>
-            <div id="bot-status-box" class="bot-status"></div>
-        </div>
+window.addEventListener("scroll",function(){
 
-        <div class="step-section">
-            <div class="step-header"><span class="step-number">4</span> Ghi Chú Đơn Hàng</div>
-            <div class="form-group">
-                <div class="input-wrapper">
-                    <i class="fa-solid fa-pen" style="top:20px;"></i>
-                    <textarea id="order-note" rows="3" placeholder="Nhập lời nhắn hoặc yêu cầu đặc biệt dành cho admin..." style="resize:none; padding-left:38px;"></textarea>
-                </div>
-            </div>
-        </div>
+    if(window.scrollY > 80){
 
-        <div class="btn-container">
-            <div class="btn-hint">Vui lòng kiểm tra lại toàn bộ thông tin trước khi nhấn nút</div>
-            <button class="btn-submit" onclick="processOrder()"><i class="fa-solid fa-cart-shopping"></i> Tạo Đơn Hàng</button>
-        </div>
+        header.classList.add("scrolled");
 
-        <div class="rating-container">
-            <h2>⭐ ĐÁNH GIÁ DỊCH VỤ CỦA MÌNH NHÉ ⭐</h2>
-            <form class="rating-form" id="reviewForm" onsubmit="sendReview(event)">
-                <div class="star-rating">
-                    <input type="radio" id="star5" name="user_stars" value="5" required>
-                    <label for="star5" title="5 sao">★</label>
-                    <input type="radio" id="star4" name="user_stars" value="4">
-                    <label for="star4" title="4 sao">★</label>
-                    <input type="radio" id="star3" name="user_stars" value="3">
-                    <label for="star3" title="3 sao">★</label>
-                    <input type="radio" id="star2" name="user_stars" value="2">
-                    <label for="star2" title="2 sao">★</label>
-                    <input type="radio" id="star1" name="user_stars" value="1">
-                    <label for="star1" title="1 sao">★</label>
-                </div>
-                <input type="text" id="reviewerName" placeholder="Tên của bạn hoặc Tên Discord..." required>
-                <textarea id="reviewerMessage" rows="3" placeholder="Lời nhắn hoặc góp ý cho mình (không bắt buộc)..."></textarea>
-                <button type="submit" class="submit-rating-btn" id="submitBtn">Gửi Đánh Giá</button>
-            </form>
-            <div class="review-hint">Chưa có đánh giá nào. Hãy là người đầu tiên để lại ý kiến nhé!</div>
-        </div>
+    }else{
 
-    </div>
+        header.classList.remove("scrolled");
 
-    <div class="support-container">
-        <div class="support-box">
-            <p>💬 Bạn cần tư vấn thêm hoặc yêu cầu dịch vụ riêng?</p>
-            <div class="support-actions">
-                <a href="https://discord.gg/DyqS5U3E" target="_blank" class="support-btn">Ib Để Được Hỗ Trợ Thêm</a>
-                <a href="https://www.tiktok.com/@tuongvydth18" target="_blank" class="support-btn support-btn--tiktok">
-                    <i class="fa-brands fa-tiktok"></i> TikTok @tuongvydth18
-                </a>
-            </div>
-        </div>
-    </div>
+    }
 
-    <script>
-        // --- Đổi trang Tab mượt mà ---
-        function switchPage(pageId, buttonElement) {
-            document.querySelectorAll('.web-page').forEach(page => page.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            
-            document.getElementById(pageId).classList.add('active');
-            buttonElement.classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+/* REVEAL */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+function revealOnScroll(){
+
+    revealElements.forEach(function(element){
+
+        const rect =
+            element.getBoundingClientRect();
+
+        if(rect.top < window.innerHeight - 70){
+
+            element.classList.add("active");
+
         }
 
-        // --- Bật nhạc và ẩn màn hình chào ---
-        function startWebsite() {
-            const music = document.getElementById('bg-music');
-            const overlay = document.getElementById('welcome-overlay');
-            music.play().catch(error => console.log("Lỗi âm thanh trình duyệt:", error));
-            overlay.style.opacity = '0';
-            overlay.style.transform = 'scale(1.1)';
-            setTimeout(() => { overlay.style.display = 'none'; }, 500);
-        }
+    });
 
-        // ================= CẤU HÌNH WEBHOOK DISCORD (CỦA BẠN) =================
-        const ORDER_WEBHOOK_URL = " https://discord.com/api/webhooks/1516111852088594442/Sz4OI9DQFsK7JR8XX7qB7FB-8svB9Uct2hLCeicZ_8E0zYtXruUuKifZrQmgRWjmOL_7"; // Webhook đặt đơn hàng cày thuê
-        const REVIEW_WEBHOOK_URL = "https://discord.com/api/webhooks/1516080025261047940/U5h-wP9xRlo3ia3CduznkWutcKUbicvzFH0oCWYb4rmFiudiT2NfHhBHLJXQlQzQPFn-"; // Webhook nhận đánh giá sao
+}
 
-        // --- Xử lý gửi Đánh giá dịch vụ về Discord ---
-        async function sendReview(event) {
-            event.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            const stars = document.querySelector('input[name="user_stars"]:checked').value;
-            const name = document.getElementById('reviewerName').value.trim();
-            const msg = document.getElementById('reviewerMessage').value.trim() || 'Không có lời nhắn bổ sung';
+window.addEventListener(
+    "scroll",
+    revealOnScroll,
+    {passive:true}
+);
 
-            submitBtn.innerText = 'Đang xử lý gửi...';
-            submitBtn.disabled = true;
+window.addEventListener(
+    "load",
+    revealOnScroll
+);
 
-            const discordPayload = {
-                embeds: [{
-                    title: "📥 CÓ ĐÁNH GIÁ MỚI TỪ WEBSITE!",
-                    color: 16761035,
-                    fields: [
-                        { name: "👤 Khách hàng đánh giá:", value: `**${name}**`, inline: true },
-                        { name: "⭐ Điểm đánh giá sao:", value: `**${stars} / 5 Sao**`, inline: true },
-                        { name: "💬 Chi tiết phản hồi:", value: msg }
-                    ],
-                    timestamp: new Date().toISOString()
-                }]
-            };
 
-            try {
-                const response = await fetch(REVIEW_WEBHOOK_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(discordPayload)
+/* TOP BUTTON */
+
+const topButton =
+    document.getElementById("topButton");
+
+window.addEventListener("scroll",function(){
+
+    if(window.scrollY > 600){
+
+        topButton.classList.add("show");
+
+    }else{
+
+        topButton.classList.remove("show");
+
+    }
+
+});
+
+topButton.addEventListener("click",function(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+
+/* IMAGE MODAL */
+
+function openImage(src){
+
+    const modal =
+        document.getElementById("imageModal");
+
+    const image =
+        document.getElementById("modalImage");
+
+    image.src = src;
+
+    modal.classList.add("show");
+
+}
+
+function closeImage(){
+
+    document
+        .getElementById("imageModal")
+        .classList.remove("show");
+
+}
+
+document
+    .getElementById("modalImage")
+    .addEventListener("click",function(event){
+
+        event.stopPropagation();
+
+    });
+
+
+/* ESC */
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+
+        closeImage();
+
+    }
+
+});
+
+
+/* HERO PARALLAX */
+
+const hero =
+    document.querySelector(".hero");
+
+window.addEventListener("scroll",function(){
+
+    if(window.scrollY < window.innerHeight){
+
+        hero.style.backgroundPositionY =
+            (window.scrollY * .3) + "px";
+
+    }
+
+},{passive:true});
+
+
+/* SMOOTH NAVIGATION */
+
+document
+    .querySelectorAll('a[href^="#"]')
+    .forEach(function(link){
+
+        link.addEventListener("click",function(event){
+
+            const target =
+                document.querySelector(
+                    link.getAttribute("href")
+                );
+
+            if(target){
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior:"smooth",
+                    block:"start"
                 });
 
-                if (response.ok) {
-                    alert(`Cảm ơn ${name} đã gửi đánh giá thành công! 🎉`);
-                    document.getElementById('reviewForm').reset();
-                } else {
-                    alert('Gửi đánh giá lỗi! Vui lòng thử lại sau.');
-                }
-            } catch (error) {
-                console.error(error);
-                alert('Mạng gặp lỗi khi kết nối máy chủ review.');
-            } finally {
-                submitBtn.innerText = 'Gửi Đánh Giá';
-                submitBtn.disabled = false;
-            }
-        }
-
-        // --- Xử lý kiểm tra thẻ cào & tạo đơn cày thuê ---
-        let wrongAttempts = 0;
-        const usedCardCodes = ["12345", "98765", "11111"];
-
-        function processOrder() {
-            const packageChoice = document.getElementById('service-package').value;
-            const gameAcc = document.getElementById('game-acc').value.trim();
-            const gamePass = document.getElementById('game-pass').value.trim();
-            const game2fa = document.getElementById('game-2fa').value.trim();
-            const cardType = document.getElementById('card-type').value;
-            const cardValue = document.getElementById('card-value').value;
-            const seri = document.getElementById('card-seri').value.trim();
-            const code = document.getElementById('card-code').value.trim();
-            const note = document.getElementById('order-note').value.trim();
-            const botBox = document.getElementById('bot-status-box');
-
-            if (!packageChoice || !gameAcc || !gamePass) {
-                alert("Vui lòng điền đầy đủ gói dịch vụ, tài khoản và mật khẩu game!");
-                return;
             }
 
-            if (wrongAttempts >= 2) {
-                botBox.className = "bot-status status-error";
-                botBox.innerHTML = `<i class="fa-solid fa-ban"></i> Đơn bị chặn do hệ thống phát hiện bạn nhập sai thẻ liên tục 2 lần!`;
-                botBox.style.display = "block";
-                return;
+        });
+
+    });
+
+
+/* MOUSE TILT */
+
+document
+    .querySelectorAll(
+        ".lesson-card,.theme-card,.part-box"
+    )
+    .forEach(function(card){
+
+        card.addEventListener(
+            "mousemove",
+            function(event){
+
+                const rect =
+                    card.getBoundingClientRect();
+
+                const x =
+                    event.clientX - rect.left;
+
+                const y =
+                    event.clientY - rect.top;
+
+                const rotateX =
+                    ((y / rect.height) - .5) * -3;
+
+                const rotateY =
+                    ((x / rect.width) - .5) * 3;
+
+                card.style.transform =
+                    "perspective(900px) " +
+                    "rotateX(" + rotateX + "deg) " +
+                    "rotateY(" + rotateY + "deg) " +
+                    "translateY(-5px)";
+
             }
+        );
 
-            botBox.className = "bot-status status-checking";
-            botBox.innerHTML = `<i class="fa-solid fa-robot fa-spin"></i> [Hệ thống Bot]: Đang phân tích mã thẻ cào của khách hàng trên hệ thống...`;
-            botBox.style.display = "block";
+        card.addEventListener(
+            "mouseleave",
+            function(){
 
-            setTimeout(function() {
-                if (code && usedCardCodes.includes(code)) {
-                    wrongAttempts++;
-                    botBox.className = "bot-status status-error";
-                    botBox.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> [Bot Check]: Thẻ không tồn tại hoặc đã qua sử dụng! (Lần sai: ${wrongAttempts}/2)`;
-                } else {
-                    botBox.className = "bot-status status-success";
-                    botBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> [Bot Check]: Xác nhận dữ liệu hợp lệ! Đang mã hóa và đẩy thông tin đơn hàng lên hệ thống Discord...`;
-                    
-                    // Tiến hành bắn webhook thông tin tài khoản mật khẩu game về admin
-                    sendOrderToDiscord(packageChoice, gameAcc, gamePass, game2fa, cardType, cardValue, seri, code, note);
-                }
-            }, 1500);
-        }
+                card.style.transform = "";
 
-        function sendOrderToDiscord(pkg, acc, pass, fa2, cType, cValue, cSeri, cCode, orderNote) {
-            const botBox = document.getElementById('bot-status-box');
-            const discordData = {
-                embeds: [{
-                    title: "🛒 CÓ ĐƠN HÀNG CÀY THUÊ MỚI!",
-                    color: 3447003,
-                    fields: [
-                        { name: "📦 Gói dịch vụ:", value: pkg, inline: false },
-                        { name: "👤 Tài khoản đăng nhập:", value: acc, inline: true },
-                        { name: "🔒 Mật khẩu acc:", value: `||${pass}||`, inline: true },
-                        { name: "🔑 Dữ liệu Cookie / 2FA / Code:", value: fa2 ? fa2 : "Không cung cấp", inline: false },
-                        { name: "💳 Thanh toán bằng Card:", value: cType ? `${cType} (${cValue})` : "Thanh toán bằng STK ngân hàng", inline: false },
-                        { name: "📌 Số Seri thẻ:", value: cSeri ? cSeri : "Không có", inline: true },
-                        { name: "🔑 Mã PIN thẻ:", value: cCode ? cCode : "Không có", inline: true },
-                        { name: "📝 Ghi chú từ người đặt:", value: orderNote ? orderNote : "Không có", inline: false }
-                    ],
-                    timestamp: new Date().toISOString(),
-                    footer: { text: "Hệ thống tổng hợp đơn hàng tự động" }
-                }]
-            };
-
-            fetch(ORDER_WEBHOOK_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(discordData)
-            })
-            .then(response => {
-                if (response.ok) {
-                    botBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> [Hệ thống]: Khởi tạo đơn hàng thành công! Đã thông báo cho Admin duyệt cày nick của bạn.`;
-                    alert("Đặt hàng cày thuê thành công!");
-                } else {
-                    botBox.className = "bot-status status-error";
-                    botBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Lỗi: Không thể đẩy dữ liệu về Discord Webhook (Vui lòng điền cấu hình link vào mã nguồn).`;
-                }
-            })
-            .catch(error => {
-                console.error("Lỗi:", error);
-                botBox.className = "bot-status status-error";
-                botBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Sự cố kết nối internet khi xử lý đơn hàng.`;
-            });
-        }
-
-        // --- Data lưu trữ danh sách dịch vụ Accordion của its_zenk ---
-        const defaultData = {
-            level: [
-                { tier: "Level 1 – 700", cost: "10.000đ", note: "" },
-                { tier: "Level 700 – 1500", cost: "10.000đ", note: "" },
-                { tier: "Level 1500 – 2800", cost: "20.000đ", note: "" }
-            ],
-            leviathan: [
-                { tier: "10 Mythical", cost: "25.000đ", note: "" },
-                { tier: "20 Legendary", cost: "25.000đ", note: "" }
-            ],
-            ring: [
-                { tier: "1 Legendary Ring (Random)", cost: "10.000đ", note: "" },
-                { tier: "Các loại Nhẫn III (Random)", cost: "15.000đ", note: "" },
-                { tier: "1 Mythical Ring (Random)", cost: "60.000đ", note: "" },
-                { tier: "10 Legendary Ring (Random)", cost: "80.000đ", note: "" }
-            ],
-            spirit: [
-                { tier: "Ring of Twin Blade IV", cost: "75.000đ", note: "" },
-                { tier: "Ring of Outlaw IV", cost: "75.000đ", note: "" },
-                { tier: "Ring of Steelheart IV", cost: "70.000đ", note: "" },
-                { tier: "Ring of Arcanist IV", cost: "70.000đ", note: "" },
-                { tier: "Ring of Spirit", cost: "80.000đ", note: "" },
-                { tier: "Ring of Might", cost: "85.000đ", note: "" }
-            ],
-            dragon: [
-                { tier: "Full Đai", cost: "40.000đ", note: "Có sẵn 1 đai trừ đi 8k" },
-                { tier: "Dragonheart + 500 Mastery", cost: "20.000đ", note: "" },
-                { tier: "Dragonstorm + 500 Mastery", cost: "20.000đ", note: "" }
-            ],
-            sword: [
-                { tier: "Yoru V1 - V3", cost: "90.000đ", note: "" },
-                { tier: "Fox Lamp", cost: "30.000đ", note: "" },
-                { tier: "CDK", cost: "10.000đ", note: "Yêu cầu có sẵn Tushita & Yama" },
-                { tier: "TTK", cost: "10.000đ", note: "Yêu cầu có sẵn 3 kiếm Legendary" }
-            ],
-            race: [
-                { tier: "Up Tộc V1 - V3", cost: "10.000đ", note: "" },
-                { tier: "Gạt Cần", cost: "20.000đ", note: "" },
-                { tier: "Tộc V4 (1 Gear)", cost: "10.000đ", note: "" },
-                { tier: "Tộc V4 (Full Gear)", cost: "30.000đ", note: "" }
-            ]
-        };
-
-        const categoryNames = {
-            level: { title: "Level / Farm Level", icon: "⚡" },
-            leviathan: { title: "Leviathan", icon: "🐉" },
-            ring: { title: "Dungeon Ring", icon: "💍" },
-            spirit: { title: "Dungeon Ring IV / Spirit", icon: "👑" },
-            dragon: { title: "Draco / Dragon", icon: "🔥" },
-            sword: { title: "Sword / Vũ Khí", icon: "⚔️" },
-            race: { title: "Race", icon: "🏁" }
-        };
-
-        function renderWeb() {
-            const container = document.getElementById('main-services-container');
-            container.innerHTML = '';
-            const order = ['level', 'leviathan', 'ring', 'spirit', 'dragon', 'sword', 'race'];
-
-            order.forEach(cat => {
-                let cardsHtml = '';
-                defaultData[cat].forEach(item => {
-                    cardsHtml += `
-                        <div class="price-card">
-                            <div class="tier">${item.tier}</div>
-                            <div class="cost">${item.cost}</div>
-                            ${item.note ? `<div class="note">${item.note}</div>` : ''}
-                        </div>
-                    `;
-                });
-
-                const itemHtml = `
-                    <div class="accordion-item ${cat}" id="item-${cat}">
-                        <button class="accordion-header" onclick="handleAccordion('item-${cat}')">
-                            <div class="header-title">
-                                <span class="icon-glow">${categoryNames[cat].icon}</span> ${categoryNames[cat].title}
-                            </div>
-                            <span class="icon-arrow">▼</span>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="price-grid">
-                                ${cardsHtml}
-                            </div>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += itemHtml;
-            });
-        }
-
-        function handleAccordion(itemId) {
-            const clickedItem = document.getElementById(itemId);
-            const content = clickedItem.querySelector('.accordion-content');
-            const isOpen = clickedItem.classList.contains('active');
-
-            document.querySelectorAll('.accordion-item').forEach(item => {
-                item.classList.remove('active');
-                item.querySelector('.accordion-content').style.maxHeight = null;
-            });
-
-            if (!isOpen) {
-                clickedItem.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + "px";
             }
-        }
+        );
 
-        // Khởi chạy hệ thống lúc tải trang
-        renderWeb();
-    </script>
+    });
+
+
+/* FLOATING LOTUS */
+
+const lotus =
+    document.querySelectorAll(".floating-lotus");
+
+lotus.forEach(function(item,index){
+
+    item.style.animationDelay =
+        (index * 1.7) + "s";
+
+});
+
+</script>
+
 </body>
 </html>
